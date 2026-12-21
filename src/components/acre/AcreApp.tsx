@@ -165,6 +165,9 @@ export function AcreApp() {
           <Controls tab={tab} setTab={setTab} />
         </div>
       </div>
+            <p className="mx-auto max-w-6xl px-4 pb-24 text-xs text-muted lg:px-6 lg:pb-6">
+        AI training and text and data mining require prior written permission from Neil Beckwith.
+      </p>
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface p-3 lg:hidden">
         {stubble ? (
           <div className="mx-auto flex max-w-6xl gap-2">
