@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { RotateCcw, Scissors, Sprout } from "lucide-react";
+import { Moon, RotateCcw, Scissors, Sprout } from "lucide-react";
 import { getSite, waterHolding } from "@/lib/acre/climate";
 import { getCrop } from "@/lib/acre/crops";
 import { clamp } from "@/lib/acre/math";
@@ -14,6 +14,22 @@ const STORAGE = "acre-ledger-v1";
 
 export function AcreApp() {
   const [tab, setTab] = useState<TabId>("crop");
+  const [night, setNight] = useState(false);
+
+  useEffect(() => {
+    setNight(document.documentElement.dataset.theme === "dark");
+  }, []);
+
+  const toggleNight = () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("nb-theme", next);
+    } catch {
+      /* storage blocked */
+    }
+    setNight(next === "dark");
+  };
 
   useEffect(() => {
     let frame = 0;
@@ -113,6 +129,16 @@ export function AcreApp() {
           <p className="max-w-40 text-right text-sm text-pretty text-muted sm:max-w-56">{site.name}</p>
           <button
             type="button"
+            onClick={toggleNight}
+            aria-pressed={night}
+            aria-label="Night mode"
+            className="inline-flex h-11 items-center gap-1.5 rounded-md border border-line bg-surface px-3 text-sm font-semibold text-fg transition-transform duration-150 ease-out active:scale-[0.96]"
+          >
+            <Moon className="size-4" />
+            Night mode
+          </button>
+          <button
+            type="button"
             onClick={reset}
             className="inline-flex h-10 items-center gap-1.5 rounded-md border border-line px-3 text-sm text-muted transition-transform duration-150 ease-out active:scale-[0.96]"
           >
@@ -124,7 +150,7 @@ export function AcreApp() {
       <div className="mx-auto grid max-w-6xl gap-4 px-3 pb-28 lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,1fr)] lg:px-6 lg:pb-8">
         <div className="grid min-w-0 content-start gap-4">
           <div className="relative overflow-hidden rounded-lg border border-line">
-            <div className="pointer-events-none absolute inset-3 z-10 flex flex-col justify-between">
+            <div className="nb-field-overlay pointer-events-none absolute inset-3 z-10 flex flex-col justify-between">
               <div className="flex items-start justify-between gap-3 text-sm">
                 <div>
                   <p className="text-fg">{crop.name}</p>

@@ -16,7 +16,7 @@ export const Route = createRootRoute({
         content:
           "A living crop stand. Set the biology, weather and nutrient speciation, then watch it grow, peak and fill the barn.",
       },
-      { name: "theme-color", content: "#141710" },
+      { name: "theme-color", content: "#ffffff" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
@@ -34,6 +34,12 @@ export const Route = createRootRoute({
   component: () => (
     <html lang="en" className="antialiased" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "/* nb-theme pre-paint: white first visit */(function(){try{var t=localStorage.getItem('nb-theme');document.documentElement.dataset.theme=t==='dark'?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}})();",
+          }}
+        />
         <HeadContent />
       </head>
       <body>
