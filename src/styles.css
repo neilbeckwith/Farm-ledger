@@ -1,14 +1,16 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(html[data-theme="dark"], html[data-theme="dark"] *));
+
 @theme {
-  --color-bg: #141710;
-  --color-surface: #1c2218;
-  --color-raised: #262d20;
-  --color-fg: #efe8d6;
-  --color-muted: #a39b86;
-  --color-line: #343b2c;
-  --color-leaf: #8fad55;
-  --color-gold: #e0a045;
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-raised: #eef3e6;
+  --color-fg: #1f2a16;
+  --color-muted: #55634a;
+  --color-line: #cbd8bd;
+  --color-leaf: #4a6b1f;
+  --color-gold: #8a5a00;
   --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces", ui-serif, Georgia, serif;
   --radius-lg: 0.75rem;
@@ -95,4 +97,25 @@
   .sway {
     animation: none;
   }
+}
+
+/* nb-theme: white first visit, night mode by toggle (2026-12-31) */
+html[data-theme="light"] {
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #141710;
+  --color-surface: #1c2218;
+  --color-raised: #262d20;
+  --color-fg: #efe8d6;
+  --color-muted: #c2bba6;
+  --color-line: #343b2c;
+  --color-leaf: #a8c46a;
+  --color-gold: #e8b45f;
+}
+/* Field scene keeps its dark sky/soil in both modes; overlay text stays light. */
+.nb-field-overlay,
+.nb-field-overlay * {
+  color: #efe8d6 !important;
 }
